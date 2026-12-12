@@ -8,8 +8,10 @@ event-ticket-booking-system/
 │   │   ├── models/       # DB models / schemas
 │   │   ├── services/     # Business logic (SOLID separation from routes)
 │   │   └── main.py
-│   ├── tests/            # pytest integration & unit tests
+│   ├── tests/            # pytest integration & unit tests, conftest.py, test_auth.py
 │   └── requirements.txt
+│   └── pytest.ini
+|
 ├── client/
 │   ├── src/
 │   │   ├── api/          # API client & endpoints
@@ -17,6 +19,7 @@ event-ticket-booking-system/
 │   │   ├── context/      # AuthContext (JWT + role state)
 │   │   └── pages/        # Login, Register, EventsDashboard, MyBookings, AdminPanel
 │   └── package.json
+|
 ├── prompts/              # Raw, unedited AI session exports (save this chat!)
 ├── screenshots/          # UI screenshots embedded in README.md
 ├── docker-compose.yml    # Spins up MongoDB/PostgreSQL cleanly
