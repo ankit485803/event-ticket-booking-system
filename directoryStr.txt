@@ -9,7 +9,7 @@ event-ticket-booking-system/
 │   │   ├── services/     # Business logic (SOLID separation from routes), auth_service.py, event_service.py
 │   │   ├── schemas/     # user.py, event.py
 │   │   └── main.py
-│   ├── tests/            # pytest integration & unit tests, conftest.py, test_auth.py, test_events.py
+│   ├── tests/            # pytest integration & unit tests, conftest.py, test_auth.py, test_events.py, test_bookings.py
 │   └── requirements.txt
 │   └── pytest.ini
 |
