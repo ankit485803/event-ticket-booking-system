@@ -7,7 +7,7 @@ event-ticket-booking-system/
 │   │   ├── core/         # config.py, security.py (JWT/bcrypt), deps.py
 │   │   ├── models/       # DB models / schemas
 │   │   ├── services/     # Business logic (SOLID separation from routes), auth_service.py, event_service.py
-│   │   ├── schemas/     # user.py, event.py
+│   │   ├── schemas/     # user.py, event.py, booking.py
 │   │   └── main.py
 │   ├── tests/            # pytest integration & unit tests, conftest.py, test_auth.py, test_events.py, test_bookings.py
 │   └── requirements.txt

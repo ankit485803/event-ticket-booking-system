@@ -3,7 +3,9 @@ from fastapi import APIRouter, Depends, Query, status
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from app.core.database import get_database
 from app.core.deps import get_current_user, require_admin
-from app.schemas.event import EventCreateRequest, EventUpdateRequest, EventResponse
+from app.schemas.booking import AddSeatsRequest, BookingResponse, BookTicketsRequest
+from app.schemas.event import EventCreateRequest, EventResponse, EventUpdateRequest
+from app.services.booking_service import BookingService
 from app.services.event_service import EventService
 
 router = APIRouter(prefix="/events", tags=["Events"])
@@ -11,6 +13,10 @@ router = APIRouter(prefix="/events", tags=["Events"])
 
 def get_event_service(db: AsyncIOMotorDatabase = Depends(get_database)) -> EventService:
     return EventService(db)
+
+
+def get_booking_service(db: AsyncIOMotorDatabase = Depends(get_database)) -> BookingService:
+    return BookingService(db)
 
 
 @router.post("", response_model=EventResponse, status_code=status.HTTP_201_CREATED)
@@ -70,3 +76,23 @@ async def delete_event(
     service: EventService = Depends(get_event_service),
 ):
     await service.delete_event(event_id)
+
+
+@router.post("/{event_id}/book", response_model=BookingResponse, status_code=status.HTTP_201_CREATED)
+async def book_event_tickets(
+    event_id: str,
+    payload: BookTicketsRequest,
+    current_user: dict = Depends(get_current_user),
+    service: BookingService = Depends(get_booking_service),
+):
+    return await service.book_tickets(event_id, current_user["id"], payload.tickets)
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse)
+async def add_event_seats(
+    event_id: str,
+    payload: AddSeatsRequest,
+    _: dict = Depends(require_admin),
+    service: BookingService = Depends(get_booking_service),
+):
+    return await service.add_seats(event_id, payload.seats)

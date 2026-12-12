@@ -5,6 +5,7 @@ from app.core.config import settings
 from app.core.database import connect_to_mongo, close_mongo_connection
 from app.api.auth import router as auth_router
 from app.api.events import router as events_router
+from app.api.bookings import router as bookings_router
 
 
 @asynccontextmanager
@@ -26,6 +27,7 @@ app.add_middleware(
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
 app.include_router(events_router, prefix=settings.API_V1_PREFIX)
+app.include_router(bookings_router, prefix=settings.API_V1_PREFIX)
 
 
 @app.get("/health", tags=["Health"])
