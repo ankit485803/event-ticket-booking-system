@@ -10,6 +10,16 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+
+node_modules/
+dist/
+*.bundle
+
 
 # Environment variables and secrets
 .env
