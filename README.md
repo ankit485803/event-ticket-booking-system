@@ -30,6 +30,15 @@ A full-stack Event Ticket Booking System built using **Test-Driven Development (
 
 ---
 
+
+## System Architecture
+
+The following diagram illustrates the overall architecture of EventPass, including the React frontend, FastAPI backend, authentication and authorization layers, business logic services, and MongoDB database.
+
+![EventPass - Full-Stack Architecture & Workflow Diagram](screenshots/workflow/workflow_architectureDiagram.png)
+
+---
+
 ## Local Setup & Running Instructions
 
 ### Prerequisites
